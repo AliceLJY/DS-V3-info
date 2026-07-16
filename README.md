@@ -1,4 +1,4 @@
-> **[Archived]** This repository is no longer maintained and is kept for history only.
+> **2025-03 历史快照。** 内容只反映当时整理的 DeepSeek-V3 资料，不代表后续模型、版本或官方口径。
 
 # DeepSeek-V3 多专家混合语言模型信息展示
 
@@ -31,7 +31,6 @@
   - 多令牌预测训练目标
   - FP8混合精度训练框架
   - 高效的跨节点MoE训练
-  - 从DeepSeek-R1模型蒸馏推理能力
 
 ## 技术实现
 
