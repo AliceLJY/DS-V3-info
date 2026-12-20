@@ -1,0 +1,49 @@
+name: Redirect GitHub Pages to Cloudflare
+
+# 网站 2026-12-20 起由 Mac mini 发布到 https://ds-v3-info.aliceljy.xyz/ （Cloudflare），
+# GitHub Pages 只发布一张跳转页，旧链接 aliceljy.github.io/DS-V3-info/… 自动带路径跳过去。
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build redirect to the Cloudflare copy
+        # 网站 2026-12-20 起由 Mac mini 发布到 https://ds-v3-info.aliceljy.xyz/ ，这里只留跳转页（旧链接不失效）
+        run: |
+          mkdir -p _redirect
+          cat > _redirect/index.html <<'HTML'
+            <!doctype html>
+            <html lang="zh-CN"><head><meta charset="utf-8">
+            <title>已搬家 · Moved to ds-v3-info.aliceljy.xyz</title>
+            <link rel="canonical" href="https://ds-v3-info.aliceljy.xyz/">
+            <script>location.replace('https://ds-v3-info.aliceljy.xyz'+(location.pathname.replace(/^\/DS\-V3\-info(?=\/|$)/i,'')||'/')+location.search+location.hash);</script>
+            <noscript><meta http-equiv="refresh" content="0;url=https://ds-v3-info.aliceljy.xyz/"></noscript>
+            </head><body><p>已搬到 <a href="https://ds-v3-info.aliceljy.xyz/">ds-v3-info.aliceljy.xyz</a> · Moved to <a href="https://ds-v3-info.aliceljy.xyz/">ds-v3-info.aliceljy.xyz</a></p></body></html>
+          HTML
+          cp _redirect/index.html _redirect/404.html
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _redirect
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

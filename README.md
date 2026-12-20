@@ -43,7 +43,7 @@
 
 ## 如何查看
 
-直接访问GitHub Pages链接：[https://aliceljy.github.io/DS-V3-info/](https://aliceljy.github.io/DS-V3-info/)
+直接访问GitHub Pages链接：[https://ds-v3-info.aliceljy.xyz/](https://ds-v3-info.aliceljy.xyz/)
 
 ## 原始数据来源
 
